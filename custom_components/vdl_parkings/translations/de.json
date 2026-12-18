@@ -3,10 +3,10 @@
   "config": {
     "step": {
       "user": {
-        "title": "VDL Parkplätze",
-        "description": "Wählen Sie aus, welche Parkplätze Sie überwachen möchten.",
+        "title": "VDL Parkhäuser",
+        "description": "Wählen Sie aus, welche Parkhäuser Sie überwachen möchten.",
         "data": {
-          "parkings": "Parkplätze"
+          "parkings": "Parkhäuser"
         }
       }
     },
@@ -16,8 +16,24 @@
       "unknown": "Unerwarteter Fehler"
     },
     "abort": {
-      "all_parkings_configured": "Alle verfügbaren Parkplätze sind bereits konfiguriert.",
+      "all_parkings_configured": "Alle verfügbaren Parkhäuser sind bereits konfiguriert.",
       "cannot_connect": "Verbindung zur VDL-API nicht möglich"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VDL-Parkhäuser",
+        "description": "Wählen Sie aus, welche Parkhäuser Sie überwachen möchten.",
+        "data": {
+          "parkings": "Parkhäuser"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur VDL-API fehlgeschlagen (der Dienst ist möglicherweise vorübergehend nicht verfügbar).",
+      "no_parking_selected": "Bitte wählen Sie mindestens ein Parkhaus aus.",
+      "unknown": "Unerwarteter Fehler"
     }
   },
   "entity": {

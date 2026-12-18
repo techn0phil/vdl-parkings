@@ -20,6 +20,22 @@
       "cannot_connect": "Kan geen verbinding maken met de VDL API"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VDL Parkings",
+        "description": "Kies welke parkeergarages u wilt monitoren.",
+        "data": {
+          "parkings": "Parkeergarages"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de VDL API (de service is mogelijk tijdelijk niet beschikbaar).",
+      "no_parking_selected": "Selecteer ten minste één parkeergarage.",
+      "unknown": "Onverwachte fout"
+    }
+  },
   "entity": {
     "binary_sensor": {
       "out_of_service": {

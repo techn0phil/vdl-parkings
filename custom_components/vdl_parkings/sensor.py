@@ -14,7 +14,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     """Set up sensors for VDL Parkings integration."""
 
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    selected = entry.data[CONF_PARKINGS]
+    selected = entry.options.get(CONF_PARKINGS, entry.data.get(CONF_PARKINGS, []))
     entities = []
 
     for parking_id in selected:

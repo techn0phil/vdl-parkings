@@ -8,5 +8,6 @@
   "dependencies": ["zone"],
   "codeowners": ["@pschmucker"],
   "config_flow": true,
+  "single_config_entry": true,
   "iot_class": "cloud_polling"
 }

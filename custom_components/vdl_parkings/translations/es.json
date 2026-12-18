@@ -11,13 +11,29 @@
       }
     },
     "error": {
-      "cannot_connect": "No se pudo conectar con la API de VDL (es posible que el servicio no esté disponible temporalmente).",
+      "cannot_connect": "No se pudo conectar con la API de VDL (el servicio puede estar temporalmente no disponible).",
       "no_parking_selected": "Por favor, seleccione al menos un aparcamiento.",
       "unknown": "Error inesperado"
     },
     "abort": {
       "all_parkings_configured": "Todos los aparcamientos disponibles ya están configurados.",
       "cannot_connect": "No se puede conectar con la API de VDL"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aparcamientos VDL",
+        "description": "Elija qué aparcamientos desea monitorizar.",
+        "data": {
+          "parkings": "Aparcamientos"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con la API de VDL (el servicio puede estar temporalmente no disponible).",
+      "no_parking_selected": "Por favor, seleccione al menos un aparcamiento.",
+      "unknown": "Error inesperado"
     }
   },
   "entity": {

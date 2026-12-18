@@ -20,6 +20,22 @@
       "cannot_connect": "Impossibile connettersi all'API VDL"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Parcheggi VDL",
+        "description": "Scegli quali parcheggi vuoi monitorare.",
+        "data": {
+          "parkings": "Parcheggi"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi all'API VDL (il servizio potrebbe essere temporaneamente non disponibile).",
+      "no_parking_selected": "Seleziona almeno un parcheggio.",
+      "unknown": "Errore imprevisto"
+    }
+  },
   "entity": {
     "binary_sensor": {
       "out_of_service": {
