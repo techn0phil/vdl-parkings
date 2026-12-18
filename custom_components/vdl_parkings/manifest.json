@@ -5,7 +5,7 @@
   "documentation": "https://github.com/techn0phil/vdl-parkings",
   "issue_tracker": "https://github.com/techn0phil/vdl-parkings/issues",
   "requirements": [],
-  "dependencies": [],
+  "dependencies": ["zone"],
   "codeowners": ["@pschmucker"],
   "config_flow": true,
   "iot_class": "cloud_polling"
