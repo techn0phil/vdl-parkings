@@ -1,7 +1,7 @@
 {
   "domain": "vdl_parkings",
   "name": "VDL Parkings",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "documentation": "https://github.com/techn0phil/vdl-parkings",
   "issue_tracker": "https://github.com/techn0phil/vdl-parkings/issues",
   "requirements": [],
