@@ -1,11 +1,11 @@
-# VDL Parkings – Home Assistant Custom Integration
+# VDL Parkings
 
 [![Release](https://img.shields.io/github/v/release/techn0phil/vdl-parkings?label=Release&color=%231f568e)](https://github.com/techn0phil/vdl-parkings/releases)
 [![Home Assistant](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftechn0phil%2Fvdl-parkings%2Frefs%2Fheads%2Fmain%2Fhacs.json&query=%24.homeassistant&prefix=%E2%89%A5%20&label=Home%20Assistant&color=18bcf2)](https://www.home-assistant.io/blog/categories/release-notes/)
 [![Issues](https://img.shields.io/github/issues/techn0phil/vdl-parkings?label=Issues)](https://github.com/techn0phil/vdl-parkings/issues)
 [![License](https://img.shields.io/github/license/techn0phil/vdl-parkings?label=License)](https://github.com/techn0phil/vdl-parkings/blob/master/LICENSE)
 
-Home Assistant custom integration to monitor the availability and status of public parkings in Luxembourg city (VDL - Ville De Luxembourg) using the public data from [vdl.lu](https://www.vdl.lu/fr/se-deplacer/en-voiture/parkings-et-pr) website.
+**VDL Parkings** is a Home Assistant custom integration to monitor the availability and status of public parkings in Luxembourg city (VDL - Ville De Luxembourg) using the public data from [vdl.lu](https://www.vdl.lu/fr/se-deplacer/en-voiture/parkings-et-pr) website.
 
 > [!WARNING]
 > **Beta version** – This integration is in testing phase 🚧
@@ -19,7 +19,7 @@ Home Assistant custom integration to monitor the availability and status of publ
   - [Features](#features)
   - [Requirements](#requirements)
   - [Installation](#installation)
-    - [HACS (recommended)](#hacs-recommended)
+    - [Marketplace (recommended)](#marketplace-recommended)
     - [Manual installation](#manual-installation)
   - [Configuration](#configuration)
   - [Provided entities](#provided-entities)
@@ -61,17 +61,16 @@ Home Assistant custom integration to monitor the availability and status of publ
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (recommended)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=techn0phil&repository=vdl-parkings&category=integration)
 
 Or:
 
-1. In Home Assistant, go to **HACS → Custom repositories**.
+1. In Home Assistant, go to **Settings → Marketplace**.
 2. Add this repository URL `https://github.com/techn0phil/vdl-parkings` as type **Integration**.
-3. Search for **VDL Parkings** in HACS and install it.
+3. Search for **VDL Parkings** and install it.
 4. Restart Home Assistant.
-5. Add the integration from **Settings → Devices & Services → Add integration → VDL Parkings**.
 
 ### Manual installation
 
@@ -80,7 +79,6 @@ Or:
 3. Ensure the final path is:
    `config/custom_components/vdl_parkings` (folder name must match the domain).
 4. Restart Home Assistant.
-5. Add the integration from **Settings → Devices & Services → Add integration → VDL Parkings**.
 
 
 ## Configuration
