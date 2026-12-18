@@ -2,13 +2,26 @@
 
 import logging
 
-from homeassistant.components.zone import ZoneStorageCollection
-from homeassistant.helpers.collection import ItemNotFound
+from homeassistant.components.zone import DOMAIN as ZONE_DOMAIN, ZoneStorageCollection
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.collection import ItemNotFound, StorageCollection
 
 from .const import CONF_PARKINGS, CONF_ZONES_MAPPING
 
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _get_zone_collection(hass: HomeAssistant) -> StorageCollection:
+    """Retrieve the ZoneStorageCollection across HA versions."""
+    zone_data = hass.data.get(ZONE_DOMAIN)
+
+    # HA 2026.11+ stores a ZoneData object holding the collection
+    if hasattr(zone_data, "storage_collection"):
+        return zone_data.storage_collection
+
+    # Fallback for HA < 2026.11 where hass.data["zone"] was the collection itself
+    return zone_data
 
 
 async def create_parking_zones(hass, coordinator, entry):
@@ -18,7 +31,12 @@ async def create_parking_zones(hass, coordinator, entry):
     and deleting zones when parkings are no longer in the config.
     """
 
-    zone_collection: ZoneStorageCollection = hass.data["zone"]
+    zone_collection: ZoneStorageCollection = _get_zone_collection(hass)
+
+    if zone_collection is None:
+        _LOGGER.error("Zone storage collection not available")
+        return
+
     selected = entry.data[CONF_PARKINGS]
     zones_mapping = entry.data.get(CONF_ZONES_MAPPING, {})
     new_mapping = {}
@@ -96,9 +114,11 @@ async def create_parking_zones(hass, coordinator, entry):
 
             new_mapping[parking_id] = zone_id
 
+    existing_zone_ids = {z["id"] for z in all_zones}
+
     # Delete zones for parkings no longer in the config
     for parking_id, zone_id in zones_mapping.items():
-        if parking_id not in selected:
+        if parking_id not in selected and zone_id in existing_zone_ids:
             await zone_collection.async_delete_item(zone_id)
             _LOGGER.info("Deleted zone '%s' for parking '%s'", zone_id, parking_id)
 
@@ -115,22 +135,28 @@ async def create_parking_zones(hass, coordinator, entry):
 
 
 async def remove_parking_zones(hass, entry):
-    """Remove zones for the entry when it is unloaded."""
+    """Remove zones from the entry."""
 
-    zone_collection: ZoneStorageCollection = hass.data["zone"]
+    zone_collection: ZoneStorageCollection = _get_zone_collection(hass)
+
+    if zone_collection is None:
+        _LOGGER.error("Zone storage collection not available")
+        return
 
     # Load zone mapping from entry.data
-    zones_mapping = entry.data.get(CONF_ZONES_MAPPING, {})
+    zones_mapping: dict[str, str] = entry.data.get(CONF_ZONES_MAPPING, {})
+    deleted_zones: list[str] = []
 
     # Delete all tracked zones
     for zone_id in zones_mapping.values():
         try:
             await zone_collection.async_delete_item(zone_id)
+            deleted_zones.append(zone_id)
             _LOGGER.info("Deleted zone '%s' from entry %s", zone_id, entry.entry_id)
         except ItemNotFound:
-            pass
+            _LOGGER.debug("Zone '%s' already removed, skipping", zone_id)
 
     _LOGGER.debug(
         "Removed %d zones from entry %s: %s",
-        len(zones_mapping), entry.entry_id, list(zones_mapping.values())
+        len(deleted_zones), entry.entry_id, deleted_zones
     )
