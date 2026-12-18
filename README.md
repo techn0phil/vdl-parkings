@@ -1,5 +1,10 @@
 # VDL Parkings – Home Assistant Custom Integration
 
+[![Release](https://img.shields.io/github/v/release/techn0phil/vdl-parkings?label=Release&color=%231f568e)](https://github.com/techn0phil/vdl-parkings/releases)
+[![Home Assistant](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftechn0phil%2Fvdl-parkings%2Frefs%2Fheads%2Fmain%2Fhacs.json&query=%24.homeassistant&prefix=%E2%89%A5%20&label=Home%20Assistant&color=18bcf2)](https://www.home-assistant.io/blog/categories/release-notes/)
+[![Issues](https://img.shields.io/github/issues/techn0phil/vdl-parkings?label=Issues)](https://github.com/techn0phil/vdl-parkings/issues)
+[![License](https://img.shields.io/github/license/techn0phil/vdl-parkings?label=License)](https://github.com/techn0phil/vdl-parkings/blob/master/LICENSE)
+
 Home Assistant custom integration to monitor the availability and status of public parkings in Luxembourg city (VDL - Ville De Luxembourg) using the public data from [vdl.lu](https://www.vdl.lu/fr/se-deplacer/en-voiture/parkings-et-pr) website.
 
 > [!WARNING]
