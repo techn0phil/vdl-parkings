@@ -37,7 +37,7 @@ async def create_parking_zones(hass, coordinator, entry):
         _LOGGER.error("Zone storage collection not available")
         return
 
-    selected = entry.data[CONF_PARKINGS]
+    selected = entry.options.get(CONF_PARKINGS, entry.data.get(CONF_PARKINGS, []))
     zones_mapping = entry.data.get(CONF_ZONES_MAPPING, {})
     new_mapping = {}
 
