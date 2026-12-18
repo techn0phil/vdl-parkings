@@ -1,6 +1,6 @@
 services:
   home-assistant:
-    image: homeassistant/home-assistant:2026.3.1
+    image: homeassistant/home-assistant:2026.12.2
     container_name: home-assistant
     restart: unless-stopped
     ports:
