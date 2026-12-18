@@ -3,13 +3,20 @@
   "config": {
     "step": {
       "user": {
-        "title": "Sélectionnez les parkings à surveiller",
+        "title": "Parkings VDL",
+        "description": "Choisissez les parkings à surveiller.",
         "data": {
           "parkings": "Parkings"
         }
       }
     },
+    "error": {
+      "cannot_connect": "Impossible de se connecter à l'API VDL (le service peut être temporairement indisponible).",
+      "no_parking_selected": "Veuillez sélectionner au moins un parking.",
+      "unknown": "Erreur inattendue"
+    },
     "abort": {
+      "all_parkings_configured": "Tous les parkings disponibles sont déjà configurés.",
       "cannot_connect": "Impossible de se connecter à l'API VDL"
     }
   },
