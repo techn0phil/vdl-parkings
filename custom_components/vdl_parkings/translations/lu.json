@@ -1,0 +1,50 @@
+{
+  "title": "VDL Parkings",
+  "config": {
+    "step": {
+      "user": {
+        "title": "VDL Parkingen",
+        "description": "Wielt déi Parkingen aus, déi Dir iwwerwaache wëllt.",
+        "data": {
+          "parkings": "Parkingen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Konnt keng Verbindung mat der VDL-API hierstellen (de Service ass eventuell temporär net verfügbar).",
+      "no_parking_selected": "Wielt wgl. op d'mannst ee Parking aus.",
+      "unknown": "Onerwaarte Feeler"
+    },
+    "abort": {
+      "all_parkings_configured": "All verfügbar Parkinge si scho konfiguréiert.",
+      "cannot_connect": "Keng Verbindung mat der VDL-API méiglech"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "out_of_service": {
+        "name": "Ausser Betrib"
+      },
+      "full": {
+        "name": "Voll"
+      },
+      "open": {
+        "name": "Op"
+      }
+    },
+    "sensor": {
+      "total_capacity": {
+        "name": "Totalkapazitéit"
+      },
+      "available_spaces": {
+        "name": "Fräi Plazen"
+      },
+      "occupied_spaces": {
+        "name": "Besat Plazen"
+      },
+      "occupancy_rate": {
+        "name": "Belaaschtungsgrad"
+      }
+    }
+  }
+}
