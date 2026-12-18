@@ -1,9 +1,14 @@
 """Data coordinator for VDL Parkings integration."""
 
 from datetime import timedelta
-import logging
 
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+import logging
+import json
+
+import aiohttp
+
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import VdlParkingApi
 from .const import DOMAIN
@@ -17,8 +22,8 @@ SCAN_INTERVAL = 60
 class VdlParkingCoordinator(DataUpdateCoordinator):
     """Coordinator to manage fetching VDL Parkings data."""
 
-    def __init__(self, hass):
-        self.api = VdlParkingApi()
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.api = VdlParkingApi(hass)
 
         super().__init__(
             hass,
@@ -27,13 +32,22 @@ class VdlParkingCoordinator(DataUpdateCoordinator):
             update_interval=timedelta(seconds=SCAN_INTERVAL),
         )
 
-    async def _async_update_data(self):
+
+    async def _async_update_data(self) -> dict:
         try:
             data = await self.api.fetch()
-        except ValueError as err:
-            # Transient error: log it but allow coordinator to keep last-known-good data
-            _LOGGER.warning("Ignoring failed API call: %s", err)
-            raise
+        except aiohttp.ClientResponseError as err:
+            raise UpdateFailed(
+                f"VDL API unavailable (HTTP {err.status}: {err.message})"
+            ) from err
+        except (aiohttp.ClientError, TimeoutError) as err:
+            raise UpdateFailed(
+                f"VDL API connection error: {err}"
+            ) from err
+        except (ValueError, json.JSONDecodeError) as err:
+            raise UpdateFailed(
+                f"VDL API invalid response: {err}"
+            ) from err
 
         parkings = {}
 
