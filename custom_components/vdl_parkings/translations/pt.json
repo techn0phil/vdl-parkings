@@ -1,0 +1,50 @@
+{
+  "title": "VDL Parkings",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Estacionamentos VDL",
+        "description": "Escolha quais parques de estacionamento deseja monitorizar.",
+        "data": {
+          "parkings": "Estacionamentos"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Falha ao ligar à API VDL (o serviço pode estar temporariamente indisponível).",
+      "no_parking_selected": "Por favor, selecione pelo menos um estacionamento.",
+      "unknown": "Erro inesperado"
+    },
+    "abort": {
+      "all_parkings_configured": "Todos os estacionamentos disponíveis já estão configurados.",
+      "cannot_connect": "Não é possível ligar à API VDL"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "out_of_service": {
+        "name": "Fora de serviço"
+      },
+      "full": {
+        "name": "Completo"
+      },
+      "open": {
+        "name": "Aberto"
+      }
+    },
+    "sensor": {
+      "total_capacity": {
+        "name": "Capacidade total"
+      },
+      "available_spaces": {
+        "name": "Lugares disponíveis"
+      },
+      "occupied_spaces": {
+        "name": "Lugares ocupados"
+      },
+      "occupancy_rate": {
+        "name": "Taxa de ocupação"
+      }
+    }
+  }
+}

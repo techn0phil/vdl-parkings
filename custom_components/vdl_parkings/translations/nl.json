@@ -1,0 +1,50 @@
+{
+  "title": "VDL Parkings",
+  "config": {
+    "step": {
+      "user": {
+        "title": "VDL Parkings",
+        "description": "Kies welke parkeergarages u wilt monitoren.",
+        "data": {
+          "parkings": "Parkeergarages"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de VDL API (de service is mogelijk tijdelijk niet beschikbaar).",
+      "no_parking_selected": "Selecteer ten minste één parkeergarage.",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "all_parkings_configured": "Alle beschikbare parkeergarages zijn al geconfigureerd.",
+      "cannot_connect": "Kan geen verbinding maken met de VDL API"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "out_of_service": {
+        "name": "Buiten dienst"
+      },
+      "full": {
+        "name": "Vol"
+      },
+      "open": {
+        "name": "Open"
+      }
+    },
+    "sensor": {
+      "total_capacity": {
+        "name": "Totale capaciteit"
+      },
+      "available_spaces": {
+        "name": "Beschikbare plaatsen"
+      },
+      "occupied_spaces": {
+        "name": "Bezette plaatsen"
+      },
+      "occupancy_rate": {
+        "name": "Bezettingsgraad"
+      }
+    }
+  }
+}
